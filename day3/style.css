@@ -1,0 +1,57 @@
+
+                body{
+                    color: #fff;
+                    font-family: 'Nunito SemiBold';
+                    text-align: center;
+                }
+                #content{
+                    display: grid;
+                    grid-gap: 10px;
+                    max-width: 960px;
+                    margin: 0 auto;
+                }
+                #content div{
+                    background: #3bbced;
+                    padding: 30px;
+                }
+                .nested{
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    grid-gap: 10px;
+                }
+                .nested p{
+                    border: 2px solid black;
+                    padding: 20px;
+                    border-radius: 20px;
+                    background-color: #777;
+                }
+
+                /* Media query goes LAST so it can override the base rules */
+                @media screen and (min-width: 600px){
+                    #content{
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        grid-gap: 10px;
+                        max-width: 960px;
+                        margin: 0 auto;
+                    }
+                    #content div{
+                        background: #3bbced;
+                        padding: 30px;
+                    }
+                    #content div:nth-child(even){
+                        background: #777;
+                    }
+                    .nested{
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        grid-gap: 10px;
+                        grid-column: span 3;
+                    }
+                    .nested p{
+                        border: 2px solid black;
+                        padding: 20px;
+                        border-radius: 20px;
+                        background-color: #777;
+                    }
+                }
