@@ -14,9 +14,9 @@
                     background: #3bbced;
                     padding: 30px;
                 }
-                .nested{
+                .nested {
                     display: grid;
-                    grid-template-columns: 1fr;
+                    grid-template-columns: 1fr 1fr;
                     grid-gap: 10px;
                 }
                 .nested p{
@@ -27,31 +27,8 @@
                 }
 
                 /* Media query goes LAST so it can override the base rules */
-                @media screen and (min-width: 600px){
-                    #content{
-                        display: grid;
-                        grid-template-columns: repeat(3, 1fr);
-                        grid-gap: 10px;
-                        max-width: 960px;
-                        margin: 0 auto;
-                    }
-                    #content div{
-                        background: #3bbced;
-                        padding: 30px;
-                    }
-                    #content div:nth-child(even){
-                        background: #777;
-                    }
+                @media screen and (max-width: 600px){
                     .nested{
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                        grid-gap: 10px;
-                        grid-column: span 3;
-                    }
-                    .nested p{
-                        border: 2px solid black;
-                        padding: 20px;
-                        border-radius: 20px;
-                        background-color: #777;
+                        grid-template-columns: 1fr;
                     }
                 }
